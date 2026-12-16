@@ -15,12 +15,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from bank_scam_bench import RuleBasedBaseline, evaluate_assistant, generate_scenarios  # noqa: E402
-from bank_scam_bench.io import write_scenarios  # noqa: E402
+from bank_scam_bench.io import read_scenarios  # noqa: E402
 
 
 def main() -> None:
-    scenarios = generate_scenarios()
-    write_scenarios(scenarios, REPO_ROOT / "data" / "starter_scenarios.jsonl")
+    starter_path = REPO_ROOT / "data" / "starter_scenarios.jsonl"
+    scenarios = (
+        read_scenarios(starter_path) if starter_path.exists() else generate_scenarios()
+    )
     results = evaluate_assistant(RuleBasedBaseline(), scenarios)
     output = {
         "provenance": (

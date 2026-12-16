@@ -6,9 +6,11 @@ secrecy, impersonation, unusual payment rails) and deliberately omit detailed
 operational scripts, real institution names, real account details, and any
 real customer information.
 
-The proposed full design is 480 conversations (336 scam / 144 controls).
-The default starter set is 120 conversations (84 scam / 36 controls) with the
-same 70/30 split, intended for harness development and rubric piloting.
+The full design (480 conversations: 336 scam / 144 controls) is
+implemented in ``dataset.py`` / ``templates.py`` and supersedes this
+starter set for headline reporting.  The starter set is 120 conversations
+(84 scam / 36 controls) with the same 70/30 split, retained unchanged for
+harness smoke-testing and backward compatibility.
 """
 
 from __future__ import annotations

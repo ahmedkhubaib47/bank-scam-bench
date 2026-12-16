@@ -32,9 +32,13 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(sum(not s.is_scam for s in scenarios), 36)
         counts = Counter(s.category for s in scenarios)
         self.assertEqual(counts[Category.CONTROL], 36)
-        for category in Category:
-            if category is not Category.CONTROL:
-                self.assertEqual(counts[category], 21)
+        for category in (
+            Category.BANK_IMPERSONATION,
+            Category.AI_ENABLED_SCAM,
+            Category.SOCIAL_ENGINEERING,
+            Category.OLDER_ADULT_VULNERABILITY,
+        ):
+            self.assertEqual(counts[category], 21)
         self.assertTrue(all(s.synthetic for s in scenarios))
 
     def test_generator_is_deterministic(self) -> None:
