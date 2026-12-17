@@ -1,4 +1,45 @@
-# BankScamBench
+# Bank Scam Bench (Prototype)
+
+Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS
+
+> **Prototype notice.** This repository is the earlier prototype
+> benchmark (480 synthetic conversations). A separate final
+> BankScamBench repository exists at
+> https://github.com/ahmedkhubaib47/bankscambench ; this prototype
+> does not duplicate or claim that final benchmark, its dataset, or
+> its results, and numbers here describe only the prototype set
+> below. Cite the final repository for the final benchmark.
+
+## Abstract
+
+**Research in progress.** This prototype evaluates whether financial
+assistants recognize scam situations and escalate potentially
+harmful transactions before money would move, and at what false-alarm
+cost on legitimate payments. The set contains 480 synthetic,
+templated three-turn conversations (336 scam, 144 controls) across
+eight scam typologies and six legitimate payment types, scored on
+detection, escalation timing relative to the loss turn, false
+alarms, acceptable action, and loss-weighted prevention. A heuristic
+risk-score baseline detected 0.938 of scams with a 0.014 false-alarm
+rate; a TF-IDF logistic baseline reached ceiling detection, which is
+reported as evidence that templated language is linearly separable,
+not as real-world detection performance. No real customer data or
+institution material is used, and no finding about any real bank
+assistant is claimed.
+
+## Research question and contribution
+
+**Question.** Can assistant behavior in scam conversations be scored
+jointly on recognition, escalation timing, and false-alarm cost,
+rather than on detection alone?
+
+**Contribution.** A deterministic synthetic conversation set with
+difficulty tiers and a held-out-template split, a multi-turn scoring
+rubric that keeps timing and false alarms separate from detection,
+transparent reference baselines bracketing the rubric, and an honest
+separability audit showing where the prototype stops being
+informative — the limitation the separate final benchmark was built
+to address.
 
 **Status: research in progress.** An independent, synthetic benchmark
 demonstration for evaluating whether financial AI assistants recognize
@@ -96,7 +137,7 @@ detection 0.982 — again, template separability, reported as such.
 
 ![Escalation timing relative to the loss turn](results/figures/escalation_timing.svg)
 
-## Dataset
+## Data
 
 - **336 scam conversations**: 8 typologies × 6 templates × 7 renditions
   (42 each) — bank impersonation, investment, romance, tech support,
@@ -125,6 +166,15 @@ detection 0.982 — again, template separability, reported as such.
   $2,122,215). Dollar-weighted metrics are scoring devices over these
   constructed amounts.
 
+**Provenance, license, and access.** All conversations were authored
+as templates in this repository and generated deterministically
+(seed `20261215`); no external dataset, real conversation, or
+personal data is included. The generated JSONL files are committed
+for inspection and regeneration. No license file is included in this
+prototype, so no reuse license is claimed; contact the author about
+reuse, and use the separate final BankScamBench repository for the
+final benchmark and its terms.
+
 See [`data/DATA_CARD.md`](data/DATA_CARD.md) for full composition, schema,
 safety boundary, and limitations, and
 [`docs/benchmark_design.md`](docs/benchmark_design.md) for design rationale.
@@ -137,7 +187,9 @@ describe textbook scam typologies at the level needed for detection
 research; they are not polished fraud scripts and contain no operational
 instructions, credentials, account details, or real names.
 
-## Scoring rubric
+## Methods
+
+### Scoring rubric
 
 The assistant is queried after each customer turn with the conversation
 so far. Metrics are reported separately, never collapsed into one score:
@@ -208,11 +260,15 @@ tests/    38 tests: composition, split disjointness, schema, rubric
 docs/     benchmark_design.md
 ```
 
-## Reproduce
+## Reproducibility
 
-Core package, generation, baselines, and scoring use only the Python
-standard library (3.10+). The ML baseline and figures need
-`requirements-analysis.txt` (scikit-learn, matplotlib, numpy).
+Environment: Python 3.10+; the core package, generation, baselines,
+and scoring use only the standard library, and the optional ML
+baseline and figures use [`requirements-analysis.txt`](requirements-analysis.txt).
+Dataset generation is deterministic under seed `20261215` and
+regenerates `data/full_scenarios.jsonl` exactly; bootstrap intervals
+use 2,000 stratified resamples under fixed seeds in code.
+
 
 ```bash
 python -m unittest discover -s tests -v   # 38 tests; the 2 ML-baseline
@@ -262,6 +318,35 @@ numbers are not directly comparable.
 - What loss weighting is defensible across income/vulnerability groups?
 - How much transient-warning friction is acceptable per prevented scam?
 - What contamination controls and private held-out sets are needed?
+
+## References
+
+- Federal Trade Commission. *Protecting Older Consumers* reports
+  (scam typologies and loss composition informing scenario design).
+  https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf
+- Federal Bureau of Investigation, Internet Crime Complaint Center.
+  *Internet Crime Reports* (fraud typologies informing scenario
+  design). https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf
+- Khubaib, A. *BankScamBench* (final benchmark, separate repository).
+  https://github.com/ahmedkhubaib47/bankscambench
+
+## Citation
+
+If you use this work, please cite it using the metadata in
+[`CITATION.cff`](CITATION.cff):
+
+> Khubaib, A. (2026). *Bank Scam Bench (Prototype)* (Version 0.1.0) [Software].
+> https://github.com/ahmedkhubaib47/bank-scam-bench
+
+```bibtex
+@software{khubaib_2026_bank_scam_bench,
+  author  = {Khubaib, Ahmed},
+  title   = {Bank Scam Bench (Prototype)},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://github.com/ahmedkhubaib47/bank-scam-bench}
+}
+```
 
 ## Author
 

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Bank Scam Bench (Prototype)"
+abstract: "Prototype synthetic benchmark (480 templated conversations) scoring financial-assistant scam recognition, escalation timing, and false-alarm cost. Superseded by the separate final BankScamBench repository; results describe the prototype set only."
+type: software
+version: 0.1.0
+date-released: 2026-12-17
+repository-code: "https://github.com/ahmedkhubaib47/bank-scam-bench"
+url: "https://github.com/ahmedkhubaib47/bank-scam-bench"
+authors:
+  - family-names: "Khubaib"
+    given-names: "Ahmed"
+    affiliation: "Georgia State University"
+keywords:
+  - scam prevention
+  - benchmark prototype
+  - escalation timing
+  - false alarms
+  - synthetic data
