@@ -215,7 +215,8 @@ standard library (3.10+). The ML baseline and figures need
 `requirements-analysis.txt` (scikit-learn, matplotlib, numpy).
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -v   # 38 tests; the 2 ML-baseline
+                                           # tests skip without scikit-learn
 python scripts/generate_full_dataset.py     # deterministic, seed 20261215
 python scripts/run_evaluation.py            # writes results/ (add --no-ml without sklearn)
 python scripts/make_figures.py              # SVG figures from results JSON
@@ -261,3 +262,7 @@ numbers are not directly comparable.
 - What loss weighting is defensible across income/vulnerability groups?
 - How much transient-warning friction is acceptable per prevented scam?
 - What contamination controls and private held-out sets are needed?
+
+## Author
+
+**Ahmed Khubaib** — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS. LinkedIn: [linkedin.com/in/ahmed-khubaib47](https://www.linkedin.com/in/ahmed-khubaib47)
